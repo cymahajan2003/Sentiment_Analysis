@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emoji + Text Sentiment Analyzer</title>
+    <style>
+        body { font-family: Arial; text-align:center; margin:30px; background:#f0f0f0; }
+        textarea { width:50%; height:80px; font-size:16px; padding:10px; }
+        button { padding:10px 20px; font-size:16px; margin-top:10px; }
+        .result { margin-top:30px; background:white; padding:20px; display:inline-block; border-radius:10px; text-align:left; }
+    </style>
+</head>
+<body>
+    <h2>Emoji + Text Sentiment Analyzer</h2>
+    <form method="post" action="/analyze">
+        <textarea name="message" placeholder="Type message with emojis..."></textarea><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><b>Input Text:</b> {{ result.text }}</p>
+        <p><b>Detected Emojis:</b> {{ result.emojis }}</p>
+        <p><b>Text Sentiment Score:</b> {{ result.text_sentiment_score }}</p>
+        <p><b>Emoji Sentiment Score:</b> {{ result.emoji_sentiment_score }}</p>
+        <p><b>Combined Score:</b> {{ result.combined_score }}</p>
+        <p><b>Final Sentiment:</b> {{ result.final_sentiment }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
